@@ -1,0 +1,12 @@
+{{/* 응급 조치 틀 예 (문서용 값). [http] mitigation_dir 에 category<n>.tmpl 로 둠 (n = 감시 대역 구분 번호).
+     값 : .Prefix "192.0.2.0/24", .Len 24, .Halves = 반으로 나눈 두 대역 (/32 면 [자기, 자기]). 함수 : join
+     결과 줄 : #title 제목 / #p 설명 / #b 굵은 설명 / #cfg 이름 ... #end = 설정 글 */ -}}
+#title 하이제킹 공격 당하고 있다면, 상세 대역을 광고하세요
+#b {{.Prefix}} 하이제킹에 대한 응급 조치 스크립트
+#p {{join .Halves ", "}} 보다 상세 라우팅 정보가 있는지 확인 후 적용해 주세요.
+#cfg hijack_{{.Prefix}}
+router static
+ address-family ipv4 unicast
+{{range .Halves}}  {{.}} Null0 tag 65000
+{{end -}}
+#end

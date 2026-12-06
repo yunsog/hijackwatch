@@ -1,0 +1,15 @@
+# hijackwatch watch list example (documentation values). Install as [watch] file.
+# One line per range, TAB separated (not spaces) :
+#   kind  prefix  AS  category  description
+#   reg   = registered range : a route inside it is normal only if its origin is this AS or this AS is in its AS_PATH.
+#           A prefix may have several reg lines (several owners / MOAS) : any one of them is enough.
+#   white = exception : an alarm is still raised but no mail is sent when this AS is the origin or in the AS_PATH.
+#   category = a number you choose (named by [http] category.<n>). description = free text shown with the alarm.
+# With [db] configured this file only seeds the database the first time (empty watch_list table);
+# after that the database is the master and the lists are edited on the web UI.
+reg	192.0.2.0/24	64500	1	Our network
+reg	198.51.100.0/24	64500	1	Our network
+reg	203.0.113.0/24	64511	2	Customer A (multihomed)
+reg	203.0.113.0/24	64512	2	Customer A (multihomed)
+reg	2001:db8::/32	64500	1	Our network (IPv6)
+white	198.51.100.0/24	64513	1	Customer moved to AS64513, announces it for a while

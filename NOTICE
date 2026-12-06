@@ -1,0 +1,13 @@
+hijackwatch
+Copyright 2026 Yunsog Kim
+
+This product includes third-party software in vendor/, distributed unmodified
+under its own license:
+
+- github.com/go-sql-driver/mysql (Mozilla Public License 2.0)
+  vendor/github.com/go-sql-driver/mysql/LICENSE
+- filippo.io/edwards25519 (BSD 3-Clause License, Copyright The Go Authors)
+  vendor/filippo.io/edwards25519/LICENSE
+
+The logo (docs/logo) is drawn with outlines of the NanumSquareRound font,
+Copyright NAVER Corporation, licensed under the SIL Open Font License 1.1.

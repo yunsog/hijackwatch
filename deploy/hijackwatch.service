@@ -1,0 +1,34 @@
+# hijackwatch 상주 (systemd, 전용 계정 hijackwatch, /var/lib/hijackwatch 만 쓰기). 설치 = docs/install.md
+# 설정은 /etc/hijackwatch/hijackwatch.conf (예 deploy/hijackwatch.conf), 감시 목록은 [watch] file
+# 메모리 : RPKI 약 90 MB + IRR 약 450 MB (IRR 을 새로 읽는 동안 두 배) + 의심 건
+[Unit]
+Description=hijackwatch BGP hijack monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hijackwatch
+Group=hijackwatch
+StateDirectory=hijackwatch
+ExecStart=/usr/local/bin/hijackwatch -c /etc/hijackwatch/hijackwatch.conf
+# SIGTERM = 열린 건 저장 뒤 끝, reload = SIGHUP = 무중단으로 설정 다시 읽기 (daemon.go)
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/hijackwatch
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=4G
+
+[Install]
+WantedBy=multi-user.target
